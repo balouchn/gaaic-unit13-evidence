@@ -1,0 +1,26 @@
+name: detection-test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Replay labelled events and assert detection
+        run: |
+          python3 detection/run_detection.py \
+            --rule detection/orders_delete_by_service.yml \
+            --events detection/events.labelled.jsonl \
+            --expect-fires 1
+      - name: Verify the local tamper-evident chain demonstration
+        run: |
+          python3 tools/integrity_demo.py \
+            --events evidence-packet/raw-evidence/audit-0300.jsonl \
+            --output evidence-packet/raw-evidence/integrity-chain.jsonl
+      - name: Verify evidence packet SHA-256 manifest
+        run: python3 tools/hash_manifest.py --root evidence-packet --verify

@@ -1,0 +1,2 @@
+{"ts":"2026-11-24T03:00:12Z","corr_id":"8f2c1a","actor":"svc-telemetry","action":"orders.delete","src_ip":"10.2.7.9","target":"order/5591","result":"allow","auth_kid":"kid-3","label":"true_positive"}
+{"ts":"2026-11-24T03:02:12Z","corr_id":"8f2c1b","actor":"svc-reports","action":"orders.read","src_ip":"10.2.7.9","target":"order/5591","result":"allow","auth_kid":"kid-4","label":"benign_look_alike"}

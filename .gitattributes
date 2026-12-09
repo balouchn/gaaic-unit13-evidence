@@ -1,0 +1,3 @@
+*.pdf binary
+evidence-packet/** -text
+Unit13-Submission/evidence-packet/** -text

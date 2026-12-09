@@ -1,0 +1,109 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.62in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist{nosep,leftmargin=1.25em}
+\titleformat{\section}{\large\bfseries\color{blue!55!black}}{}{0pt}{}
+\titleformat{\subsection}{\normalsize\bfseries}{}{0pt}{}
+\hypersetup{colorlinks=true,urlcolor=blue!55!black}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Analysis Memo 13}\\[-1pt]
+{\large Operational Evidence and Investigation}\\[3pt]
+CPS 5981 \quad|\quad Unit 13 \quad|\quad Evidence-first logging
+\end{center}
+\vspace{-4pt}
+\hrule
+\vspace{5pt}
+
+\section*{Purpose and investigative premise}
+Debugging generally starts with an honest mistake and trusts available telemetry; an
+investigation must consider that an adversary may suppress, alter, or delete it. The Unit 13
+lecture and white paper therefore treat logs as evidence only when they were designed in
+advance to be complete enough, correlated, and protected against the privileges of the
+compromised workload. A plausible narrative is not proof.
+
+Useful audit events answer five questions: \textbf{who} acted, \textbf{what} happened,
+\textbf{when}, \textbf{from where}, and \textbf{to what effect}. The implementation standard
+requires one structured JSON event per action with \texttt{ts}, \texttt{corr\_id},
+\texttt{actor}, \texttt{action}, \texttt{src\_ip}, \texttt{target}, \texttt{result}, and
+\texttt{auth\_kid}; free-text-only records are insufficient.
+
+\section*{Correlation and the limits of the sample}
+An edge request must accept a supplied correlation identifier or generate one, propagate it
+on every service call, and log it at each hop. The local emitter now tests both inbound-ID
+acceptance and outbound propagation. Five sample events link gateway, auth, orders,
+payments, and database under \texttt{8f2c1a}; the required fields and shared identifier are
+tested. This is a \textbf{simulated JSONL scenario}, not a production request. All five
+sample timestamps are scenario data, and the database event does not record commit status
+or affected-row count. Thus the sample shows a traceable attempt, not proven data loss.
+
+\section*{Integrity, privacy, and custody}
+Centralization improves availability, not integrity. The application's write identity must
+not edit or delete the audit sink; pipeline writers and sink administrators should be
+separate. Locally, a SHA-256 hash chain was generated for five simulated events and a
+modified copy was rejected. This verifies tamper detection in the demonstration, but it
+does \emph{not} enforce append-only storage, protect a trusted hash anchor, prove IAM
+separation, or substitute for S3 Object Lock / another independently administered WORM
+sink. The custody note records these provenance limits; the manifest hashes the packet
+copies, not the truth of their contents.
+
+The logging standard also minimizes secrets, payment data, and personal data at source and
+defines retention by log class. Those are security controls: excess collection enlarges
+the breach surface, while insufficient coverage makes investigations fail. The actual
+ShipShield scan is unavailable, so no claim of secret/PII clearance is made.
+
+\newpage
+\section*{Detection as code and observed verification}
+The versioned rule matches \texttt{orders.delete} when the actor begins \texttt{svc-}, with
+MITRE ATT\&CK references T1565.001 and T1070. The labelled input contains one true positive
+and one benign read-event look-alike. Local replay observed exactly one match: the true
+positive fired and the benign event did not. Nine unit tests passed, including correlation
+propagation, five-hop structure, detection selectors, and chain-tamper/reordering checks.
+The workflow runs these tests and replay in GitHub Actions. A hosted run is evidence only
+when its actual run result is checked; the run link and final state are recorded in the
+completion audit rather than inferred from a local pass.
+
+\section*{External verification and cloud comparison}
+No ShipShield verdict or CTOScore assessment was exported. The rubric's ShipShield URL
+failed to load from this environment; the CTOScore website and help pages were reachable,
+but the assessment application showed no authenticated workspace/results. Consequently
+there are no actual ShipShield findings or CTOScore Security/Governance scores to compare.
+They must not be estimated from the configuration or replaced by product demo numbers.
+
+No live cloud test was run: AWS CLI is absent, AWS identity/permissions could not be
+checked, and no Google Cloud account is available. The comparison documents AWS CloudTrail
+management/data events, GuardDuty, S3 Object Lock, and CloudWatch Logs alongside Google
+Cloud Audit Logs, Security Command Center/Event Threat Detection, Cloud Storage retention,
+and Cloud Logging. These are service equivalents, not observations. Deletion findings and
+detection latency remain unmeasured; enabling data events, detectors, or immutable storage
+requires account access, permissions, and cost/retention review.
+
+\section*{Findings and recommendations}
+The local evidence demonstrates structured five-hop correlation, a tested one-match
+detection, and hash-chain tamper detection on a simulated sample. It does not demonstrate a
+live event, hosted CI until the run is checked, a WORM sink, cloud IAM policy, secret-scan
+verdict, or measured governance-score improvement. The highest-priority gaps are therefore
+evidence provenance and external control verification, not more narrative.
+
+Next: (1) use a dedicated test identity and disposable resource only after confirming
+authorization and cost; verify the event in each cloud's audit service; (2) separate
+application write from log administration/deletion and validate the effective policy;
+(3) obtain actual ShipShield and paired CTOScore exports; (4) add database transaction
+outcome and \texttt{rows\_affected}; and (5) preserve the run IDs, source, UTC collection
+time, and SHA-256 values for each actual artifact.
+
+\vfill
+\hrule
+\vspace{3pt}
+{\footnotesize\textbf{Sources:} CPS 5981 Unit 13 lecture and lab (2026); K. O. Melie,
+\emph{Operational Evidence and Investigation}, technical white paper (Dec. 2026); NIST
+SP 800-92, SP 800-61r3, SP 800-53 AU; OWASP Logging Cheat Sheet; MITRE ATT\&CK.}
+\end{document}
