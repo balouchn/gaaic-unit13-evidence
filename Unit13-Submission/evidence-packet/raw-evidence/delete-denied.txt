@@ -1,0 +1,3 @@
+No effective policy test was performed.
+AWS CLI and cloud credentials were unavailable in this workspace.
+This file is a limitation record, not proof of a denied delete or an append-only sink.

@@ -1,0 +1,16 @@
+title: Service account deletes orders
+id: u13-orders-delete-by-service
+status: test
+description: A service principal performing an orders.delete action.
+attack: [T1565.001, T1070]
+logsource:
+  product: application
+  category: audit
+detection:
+  sel:
+    action: "orders.delete"
+    actor|startswith: "svc-"
+  condition: sel
+level: high
+falsepositives:
+  - Scheduled data-retention jobs. Allow-list only the exact approved service principal.
