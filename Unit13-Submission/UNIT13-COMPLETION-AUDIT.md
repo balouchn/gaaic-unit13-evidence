@@ -73,8 +73,9 @@ proof that the action occurred. Local event streams are synthetic examples.
     Evidence: `.github/workflows/detection-test.yml`; local replay output in
     `evidence-packet/raw-evidence/detection-test.txt`. Hosted workflow result is tracked in step 20.
 20. **Push, inspect Actions, and confirm a green run.** Status: **COMPLETE (hosted)**.
-    Push run https://github.com/balouchn/gaaic-unit13-evidence/actions/runs/48434542782 and
-    PR run https://github.com/balouchn/gaaic-unit13-evidence/actions/runs/48434707535 both
+    Latest push run for `8ddb90e`:
+    https://github.com/balouchn/gaaic-unit13-evidence/actions/runs/48436320570 and latest
+    PR run https://github.com/balouchn/gaaic-unit13-evidence/actions/runs/48436325951 both
     completed successfully; all test, replay, hash-chain, and manifest steps passed.
 
 ## Station 05 — Verify with ShipShield
