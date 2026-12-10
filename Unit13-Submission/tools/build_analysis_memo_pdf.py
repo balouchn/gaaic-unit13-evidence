@@ -138,10 +138,13 @@ def build() -> None:
             "The versioned rule matches orders.delete when actor begins svc-, with MITRE ATT&amp;CK "
             "references T1565.001 and T1070. The labelled input contains one true positive and one "
             "benign read-event look-alike. Local replay observed exactly one match: the true positive "
-            "fired and the benign event did not. Nine unit tests passed, including correlation "
+            "fired and the benign event did not. Eleven unit tests passed, including correlation "
             "propagation, five-hop structure, detection selectors, and chain-tamper/reordering checks. "
-            "The workflow runs these tests and replay in GitHub Actions. A hosted run is evidence "
-            "only when its actual result is checked; do not infer it from a local pass.",
+            "Both hosted GitHub Actions runs succeeded: "
+            "<link href='https://github.com/balouchn/gaaic-unit13-evidence/actions/runs/48434542782'>"
+            "push run</link> and "
+            "<link href='https://github.com/balouchn/gaaic-unit13-evidence/actions/runs/48434707535'>"
+            "PR run</link>. The job verified tests, event replay, the hash chain, and the evidence manifest.",
             styles["BodyMemo"],
         ),
         Paragraph("External verification and cloud comparison", styles["Section"]),

@@ -65,11 +65,13 @@ ShipShield scan is unavailable, so no claim of secret/PII clearance is made.
 The versioned rule matches \texttt{orders.delete} when the actor begins \texttt{svc-}, with
 MITRE ATT\&CK references T1565.001 and T1070. The labelled input contains one true positive
 and one benign read-event look-alike. Local replay observed exactly one match: the true
-positive fired and the benign event did not. Nine unit tests passed, including correlation
+positive fired and the benign event did not. Eleven unit tests passed, including correlation
 propagation, five-hop structure, detection selectors, and chain-tamper/reordering checks.
-The workflow runs these tests and replay in GitHub Actions. A hosted run is evidence only
-when its actual run result is checked; the run link and final state are recorded in the
-completion audit rather than inferred from a local pass.
+The push-triggered Actions run and PR-triggered run both completed successfully:
+\href{https://github.com/balouchn/gaaic-unit13-evidence/actions/runs/48434542782}{push run}
+and \href{https://github.com/balouchn/gaaic-unit13-evidence/actions/runs/48434707535}{PR run}.
+Their job ran unit tests, event replay, hash-chain verification, and evidence-manifest
+verification.
 
 \section*{External verification and cloud comparison}
 No ShipShield verdict or CTOScore assessment was exported. The rubric's ShipShield URL

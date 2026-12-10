@@ -1,0 +1,45 @@
+# Submission folder inventory
+
+Generated from the current `Unit13-Submission/` directory. This file inventory excludes itself; it is not a screenshot of a desktop file manager.
+
+- `.github/workflows/detection-test.yml`
+- `Analysis-Memo-13.pdf`
+- `Analysis-Memo-13.tex`
+- `FINAL-DELIVERABLES.md`
+- `README.md`
+- `UNIT13-COMPLETION-AUDIT.md`
+- `detection/events.labelled.jsonl`
+- `detection/orders_delete_by_service.yml`
+- `detection/run_detection.py`
+- `detection/two-cloud-compare.md`
+- `evidence-packet/SHA256SUMS`
+- `evidence-packet/chain-of-custody.md`
+- `evidence-packet/raw-evidence/audit-0300.jsonl`
+- `evidence-packet/raw-evidence/delete-denied.txt`
+- `evidence-packet/raw-evidence/detection-events.jsonl`
+- `evidence-packet/raw-evidence/detection-test.txt`
+- `evidence-packet/raw-evidence/github-hosted-verification.txt`
+- `evidence-packet/raw-evidence/integrity-chain.jsonl`
+- `evidence-packet/raw-evidence/integrity-test.txt`
+- `evidence-packet/screenshots/README.md`
+- `evidence-packet/screenshots/detection-tests.md`
+- `evidence-packet/screenshots/detection-tests.png`
+- `evidence-packet/screenshots/final-deliverables.png`
+- `evidence-packet/screenshots/five-correlated-audit-events.md`
+- `evidence-packet/screenshots/five-correlated-audit-events.png`
+- `evidence-packet/screenshots/hosted-github-verification.md`
+- `evidence-packet/screenshots/hosted-github-verification.png`
+- `evidence-packet/screenshots/integrity-verification.md`
+- `evidence-packet/screenshots/integrity-verification.png`
+- `evidence-packet/screenshots/submission-contents.png`
+- `investigation-timeline.md`
+- `logging-standard.md`
+- `svc/log.py`
+- `tests/test_detection.py`
+- `tests/test_hash_manifest.py`
+- `tests/test_integrity.py`
+- `tests/test_logging.py`
+- `tools/build_analysis_memo_pdf.py`
+- `tools/build_screenshot_views.py`
+- `tools/hash_manifest.py`
+- `tools/integrity_demo.py`

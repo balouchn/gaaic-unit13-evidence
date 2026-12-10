@@ -57,9 +57,10 @@ proof that the action occurred. Local event streams are synthetic examples.
     **COMPLETE (local packet bytes only)** after the manifest verification below. Evidence:
     `evidence-packet/SHA256SUMS` and `evidence-packet/chain-of-custody.md`. Original sample
     provenance is not independently known; hashes do not validate event truth.
-16. **Enable branch protection.** Status: **PENDING REMOTE CONFIGURATION**. Evidence:
-    none until GitHub reports the effective protection rules. Remaining: configure and query the
-    hosted `main` branch after repository creation.
+16. **Enable branch protection.** Status: **COMPLETE (verified remotely)**. Evidence:
+    `evidence-packet/raw-evidence/github-hosted-verification.txt`; GitHub API confirms `main`
+    requires the `replay` check and one review, dismisses stale approvals, enforces rules for
+    admins, and disallows force-push and deletion.
 
 ## Station 04 — Detection as code and CI
 
@@ -71,9 +72,10 @@ proof that the action occurred. Local event streams are synthetic examples.
 19. **Add CI replay asserting exactly one match.** Status: **COMPLETE (workflow/local tests)**.
     Evidence: `.github/workflows/detection-test.yml`; local replay output in
     `evidence-packet/raw-evidence/detection-test.txt`. Hosted workflow result is tracked in step 20.
-20. **Push, inspect Actions, and confirm a green run.** Status: **PENDING HOSTED VERIFICATION**.
-    Remaining: run the workflow on GitHub and record the actual URL and conclusion; a local
-    pass is not a hosted run.
+20. **Push, inspect Actions, and confirm a green run.** Status: **COMPLETE (hosted)**.
+    Push run https://github.com/balouchn/gaaic-unit13-evidence/actions/runs/48434542782 and
+    PR run https://github.com/balouchn/gaaic-unit13-evidence/actions/runs/48434707535 both
+    completed successfully; all test, replay, hash-chain, and manifest steps passed.
 
 ## Station 05 — Verify with ShipShield
 
@@ -130,15 +132,16 @@ proof that the action occurred. Local event streams are synthetic examples.
     **PARTIAL**. Local custody note, manifest, and raw samples are included; actual ShipShield,
     CTOScore, and cloud exports do not exist and are not fabricated.
 38. **Confirm `SHA256SUMS` verifies.** Status: **COMPLETE (local final folder)**.
-    `python tools/hash_manifest.py --root evidence-packet --verify` passed with seven listed
+    `python tools/hash_manifest.py --root evidence-packet --verify` passed with 20 listed
     files in the assembled `Unit13-Submission/` folder.
-39. **Open a PR from `feature/unit13` with four artifacts.** Status:
-    **PENDING HOSTED REPOSITORY/PR**. Do not merge. Record the actual PR URL after opening.
+39. **Open a PR from `feature/unit13` with four artifacts.** Status: **COMPLETE (open)**.
+    https://github.com/balouchn/gaaic-unit13-evidence/pull/1 targets `main`; state is OPEN,
+    not merged. It contains the four main artifacts and evidence packet.
 40. **Submit PR link and two-page Analysis Memo 13 to the LMS.** Status: **NOT DONE**.
     LMS access and final upload are student actions; the local memo is included in the packet.
 
 ## Verification snapshot
 
 Local test results, hosted URLs, final hash-manifest verification, account-specific reports,
-and any remaining manual actions are recorded in `Unit13-Submission/FINAL-DELIVERABLES.md`.
+and remaining manual actions are recorded in `Unit13-Submission/FINAL-DELIVERABLES.md`.
 No missing external result is replaced with a placeholder report or screenshot.

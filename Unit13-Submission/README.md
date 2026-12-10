@@ -13,7 +13,8 @@ cloud-dependent work still outstanding.
 - `svc/`, `tests/`, and `tools/` — emitter, local validation, hash-chain demonstration, and
   manifest verification utilities.
 - `evidence-packet/` — simulated raw events, local test outputs, custody note, and SHA-256
-  manifest. Missing external reports are deliberately not represented as files.
+  manifest. Missing external reports are deliberately not represented as files. Its
+  `screenshots/` subfolder contains labeled local evidence views, not provider-console screenshots.
 - `UNIT13-COMPLETION-AUDIT.md` — all 40 checklist steps and their evidence/status.
 - `FINAL-DELIVERABLES.md` — submission inventory, validation results, hosted links, and
   external account actions.
